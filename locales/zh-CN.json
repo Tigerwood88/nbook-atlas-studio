@@ -1,0 +1,16 @@
+{
+    "manifest": {
+        "displayName": "世界地图工作室",
+        "description": "面向长篇小说的大陆、地形块、势力疆域、行军路线与时间轴交互地图工作室，支持无底图制图与 Agent 地理防穿帮联动"
+    },
+    "views": {
+        "panel": {
+            "title": "世界地图"
+        }
+    },
+    "commands": {
+        "open": {
+            "title": "打开世界地图工作室"
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "manifest": {
+        "displayName": "Atlas Studio",
+        "description": "Interactive world map studio for novels: terrain polygons without base image, faction territories, marching routes, chapter timeline, and Agent geography tools"
+    },
+    "views": {
+        "panel": {
+            "title": "World Atlas"
+        }
+    },
+    "commands": {
+        "open": {
+            "title": "Open Atlas Studio"
+        }
+    }
+}
