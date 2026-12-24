@@ -6,7 +6,7 @@ import {command} from "@notnotype/nb-plugin-sdk/commands";
 
 export const plugin = definePlugin({
     id: "atlas.studio",
-    version: "0.2.5",
+    version: "0.2.6",
     locations: ["server", "project", "browser"],
 });
 

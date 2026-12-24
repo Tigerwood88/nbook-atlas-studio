@@ -6,12 +6,12 @@ import {
     Button,
     Field,
     IconButton,
-    ImagePreviewDialog,
     Input,
     Select,
     Switch,
     Textarea,
 } from "@notnotype/nb-plugin-sdk/components";
+import ImagePreviewDialog from "./ImagePreviewDialog.vue";
 
 import {AI_STYLE_PRESETS} from "../shared/ai-prompt";
 import type {AiImageSize, AiMapStyle, AiProvider, AiRenderMode} from "../shared/contracts";

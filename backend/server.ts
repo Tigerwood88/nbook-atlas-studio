@@ -547,7 +547,7 @@ export const serverPlugin = plugin.definition([
             const listMapsImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (_args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within});
+                        const scoped = services.resources.call(ctx);
                         const docs = await loadAllProjectMaps(scoped);
                         const maps = docs.map((m) => ({
                             id: m.id,
@@ -575,7 +575,7 @@ export const serverPlugin = plugin.definition([
             const getMapImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within});
+                        const scoped = services.resources.call(ctx);
                         const docs = await loadAllProjectMaps(scoped);
                         const map = resolveTargetMap(docs, args.map);
                         if (!map) return {status: "error", code: "not-found", text: "未找到对应地图。"};
@@ -624,7 +624,7 @@ export const serverPlugin = plugin.definition([
             const measureImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within});
+                        const scoped = services.resources.call(ctx);
                         const docs = await loadAllProjectMaps(scoped);
                         const map = resolveTargetMap(docs, args.map);
                         if (!map) return {status: "error", code: "not-found", text: "未找到地图。"};
@@ -659,7 +659,7 @@ export const serverPlugin = plugin.definition([
             const upsertPinImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within}, {title: "更新世界地图地点"});
+                        const scoped = services.resources.call(ctx, {title: "更新世界地图地点"});
                         const docs = await loadAllProjectMaps(scoped);
                         let map = resolveTargetMap(docs, args.map);
                         if (!map) {
@@ -700,7 +700,7 @@ export const serverPlugin = plugin.definition([
             const upsertRouteImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within}, {title: "更新世界地图路线"});
+                        const scoped = services.resources.call(ctx, {title: "更新世界地图路线"});
                         const docs = await loadAllProjectMaps(scoped);
                         const map = resolveTargetMap(docs, args.map);
                         if (!map) return {status: "error", code: "not-found", text: "未找到目标地图。"};
@@ -750,7 +750,7 @@ export const serverPlugin = plugin.definition([
             const upsertTerrainImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within}, {title: "更新世界地图地形块"});
+                        const scoped = services.resources.call(ctx, {title: "更新世界地图地形块"});
                         const docs = await loadAllProjectMaps(scoped);
                         let map = resolveTargetMap(docs, args.map);
                         if (!map) {
@@ -788,7 +788,7 @@ export const serverPlugin = plugin.definition([
             const upsertRegionImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within}, {title: "更新世界地图势力疆域"});
+                        const scoped = services.resources.call(ctx, {title: "更新世界地图势力疆域"});
                         const docs = await loadAllProjectMaps(scoped);
                         const map = resolveTargetMap(docs, args.map);
                         if (!map) return {status: "error", code: "not-found", text: "未找到目标地图。"};
@@ -825,7 +825,7 @@ export const serverPlugin = plugin.definition([
             const upsertRiverImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within}, {title: "更新世界地图河流"});
+                        const scoped = services.resources.call(ctx, {title: "更新世界地图河流"});
                         const docs = await loadAllProjectMaps(scoped);
                         const map = resolveTargetMap(docs, args.map);
                         if (!map) return {status: "error", code: "not-found", text: "未找到目标地图。"};
@@ -858,7 +858,7 @@ export const serverPlugin = plugin.definition([
             const renderAiMapImpl: AgentToolImplementation = {
                 create: (_s, services) => ({
                     execute: async (args, ctx) => {
-                        const scoped = services.resources.call({callId: ctx.callId, signal: ctx.signal, within: ctx.within}, {title: "Nano Banana 渲染写实地图"});
+                        const scoped = services.resources.call(ctx, {title: "Nano Banana 渲染写实地图"});
                         const docs = await loadAllProjectMaps(scoped);
                         const map = resolveTargetMap(docs, args.map);
                         if (!map) return {status: "error", code: "not-found", text: "未找到目标地图，请先创建地图或使用 atlas_list_maps 查看。"};
